@@ -30,6 +30,25 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 ---
 
-## Corrida 2
+## Corrida 2 · `20261228-213239_b655ae1`
 
-*Pendiente.* Se registra aquí tras correr con `max_tokens=2000`. Comprobaciones que haremos: cuántas llamadas llegan al tope, qué veredicto da el Critic en `seq_002` y en `seq_004`, y cuántos tokens usa cada llamada.
+**Configuración:** igual que la corrida 1, salvo `max_tokens=2000`.
+
+**Esperábamos:** que las llamadas dejaran de cortarse, y que el Critic descartara las secuencias sin patrón real y dejara solo a `seq_002`.
+
+**Pasó:** las 5 secuencias terminaron en `SOBREVIVE`. Tokens: 32.249 de entrada y 17.462 de salida.
+
+**Observaciones** (de `summary.json`, `events.jsonl` y `notebook.md`):
+
+1. El límite dejó de ser el problema: 0 de 15 llamadas llegaron a 2000 tokens, y la más larga usó 1865. El cambio de la corrida 1 hizo lo que debía.
+2. El Critic usó sus herramientas en las 5 secuencias: 29 llamadas, 5 a `check_alphabet` y 24 a `count_motif`. Todas las posiciones que dio el Explorer coinciden con las de la herramienta.
+3. El Critic encontró errores del Explorer. En `seq_003` corrigió una probabilidad (el Explorer dio ~1/10⁶ para dos 10-meros idénticos y el Critic la estimó cerca de 10⁻³ al contar los pares posibles). En `seq_005` señaló que `GCTAGC`, que el Explorer llamó común, no aparece en esa secuencia.
+4. `seq_005` sobrevivió aunque el Explorer escribió que no había nada que investigar. El Critic confirmó con herramientas que no había nada, y cerró con `SOBREVIVE`.
+5. `seq_004` (`chance_motif`) sobrevivió con el Critic diciendo que el hallazgo es débil y está descrito como débil. `seq_001` y `seq_003` (`none`) también sobrevivieron.
+6. El prompt del Critic pide intentar falsificar "el hallazgo" y terminar con `SOBREVIVE` o `DESCARTADO`. En esta corrida el veredicto respondió a la pregunta de si el Explorer describió bien lo que vio, que es distinta de si hay un patrón real.
+7. A partir de `seq_003`, el Explorer compara con secuencias anteriores. Es consecuencia del cuaderno compartido en su prompt, y su entrada crece de 298 tokens en `seq_001` a 5520 en `seq_005`.
+8. `seq_001`, etiquetada `none`, contiene un 13-mer exacto repetido dos veces (posiciones 22 y 38, confirmado por `count_motif`). En los datos, `none` significa que no tiene el array plantado, no que no tenga repeticiones.
+
+**Conclusión:** el cambio a `max_tokens=2000` resolvió el corte, y deja a la vista la siguiente causa: con este prompt, `SOBREVIVE` no separa patrones reales de descripciones fieles. De las 5 secuencias, solo `seq_002` tiene el array plantado; las otras 4 sobrevivieron sin tenerlo, así que el Critic no distingue entre ellas.
+
+**Cambio antes de la corrida 3:** pendiente de decidir.
