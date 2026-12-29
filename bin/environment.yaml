@@ -6,4 +6,4 @@ dependencies:
   - pip
   - rich
   - pip:
-      - anthropic   # TODO: fija la versión exacta (pip show anthropic)
+      - anthropic==2.25.0

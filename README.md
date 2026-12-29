@@ -24,6 +24,6 @@ Cada corrida crea `results/<fecha>_<hash>/` con `meta.json`, `events.jsonl`, `no
 - Para probar todo sin API ni costo: `python bin/tests/test_offline.py` (usa un cliente falso; comprueba que las piezas funcionan juntas, no cómo razona el modelo real).
 
 ## Pendiente
-- Pinear `anthropic` en `bin/environment.yaml` y exportar `bin/environment.lock.yml`.
+- Exportar `bin/environment.lock.yml`.
 - Citar
 - Confirmar el string del modelo (`HARNESS_MODEL`).
