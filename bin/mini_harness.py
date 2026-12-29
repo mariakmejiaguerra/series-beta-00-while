@@ -17,7 +17,7 @@ from anthropic import Anthropic
 from agent_loop import agent_loop
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL = os.environ.get("HARNESS_MODEL", "claude-sonnet-5-5")  # confirma en la doc
+MODEL = os.environ.get("HARNESS_MODEL", "claude-sonnet-5-5")
 MAX_STEPS = 8
 
 # ---------- datos y prompts viven fuera del código ----------

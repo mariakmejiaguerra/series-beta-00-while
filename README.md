@@ -18,6 +18,7 @@ export ANTHROPIC_API_KEY=...   # ver .env.example
 python bin/tui_harness.py      # o: python bin/mini_harness.py
 ```
 Cada corrida crea `results/<fecha>_<hash>/` con `meta.json`, `events.jsonl`, `notebook.md`, `summary.json`.
+El modelo por defecto es `claude-sonnet-5-5`; cámbialo con la variable `HARNESS_MODEL` (queda registrado en `meta.json`).
 
 ### ¿Sin API key?
 - Cómo conseguir una: [`docs/api-key.md`](docs/api-key.md).
@@ -32,4 +33,3 @@ Los `repeat_array` de `data/toy_sequences.json` aluden a los arrays de repeticio
 
 ## Pendiente
 - Exportar `bin/environment.lock.yml`.
-- Confirmar el string del modelo (`HARNESS_MODEL`).
