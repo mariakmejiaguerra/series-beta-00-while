@@ -14,9 +14,11 @@ MODE["critic"]:
 """
 import json
 import re
+import time
 from types import SimpleNamespace as NS
 
 MODE = {"critic": "normal"}
+DELAY = 0.0         # segundos de pausa por llamada (para que un demo se vea en movimiento)
 CALLS = []          # cada llamada al "modelo": rol, prompt, max_tokens, temperature
 
 
@@ -44,6 +46,8 @@ def _repeated_6mer(dna):
 
 class _Messages:
     def create(self, **kw):
+        if DELAY:
+            time.sleep(DELAY)
         msgs, tools = kw["messages"], kw.get("tools")
         prompt = msgs[0]["content"]
         CALLS.append({"role": "critic" if tools else "explorer", "prompt": prompt,
