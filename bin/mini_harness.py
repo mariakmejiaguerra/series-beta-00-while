@@ -3,7 +3,7 @@ MINI HARNESS: Gestiona tareas descompuestas, Explorer + Critic, cuaderno
 compartido y falsificación antes de reportar. Todo con un while (agent_loop.py).
 
 Uso:  python bin/mini_harness.py [--temperature 0.0]
-Requiere ANTHROPIC_API_KEY en el entorno.
+Credenciales: `ant auth login` o ANTHROPIC_API_KEY en el entorno (docs/api-key.md).
 """
 import argparse
 import json

@@ -14,14 +14,14 @@ Minimo ejemplo.
 ## Correr
 ```
 conda env create -f bin/environment.yaml && conda activate series-beta
-export ANTHROPIC_API_KEY=...   # ver .env.example
+ant auth login                 # inicia sesión; o: export ANTHROPIC_API_KEY=... (ver .env.example)
 python bin/tui_harness.py      # o: python bin/mini_harness.py
 ```
 Cada corrida crea `results/<fecha>_<hash>/` con `meta.json`, `events.jsonl`, `notebook.md`, `summary.json`.
 El modelo por defecto es `claude-sonnet-5-5`; cámbialo con la variable `HARNESS_MODEL` (queda registrado en `meta.json`).
 
 ### ¿Sin API key?
-- Cómo conseguir una: [`docs/api-key.md`](docs/api-key.md).
+- Sin clave, con `ant auth login`, o con una clave de API: [`docs/api-key.md`](docs/api-key.md). Los créditos de la Console hacen falta en ambos casos.
 - Para probar todo sin API ni costo: `python bin/tests/test_offline.py` (un cliente falso hace de modelo y comprueba que las piezas funcionan juntas).
 - Para ver el TUI en movimiento sin API: `python bin/tests/demo_tui.py` (`--delay 2` imita la latencia del modelo real).
 
