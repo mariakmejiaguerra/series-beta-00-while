@@ -1,6 +1,6 @@
 """Pruebas sin API: un cliente falso reemplaza a Anthropic. Sin red, sin clave, sin costo.
 
-Uso:   python tests/test_offline.py        (dentro del entorno: conda activate series-beta)
+Uso:   python bin/tests/test_offline.py   (dentro del entorno: conda activate series-beta)
 
 Qué comprueba: que las piezas del harness funcionan juntas. NO comprueba cómo razona el
 modelo real; para eso hay que correr el harness con una API key (ver docs/api-key.md).
@@ -15,9 +15,9 @@ import time
 from collections import deque
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "bin"))
-sys.path.insert(0, str(ROOT / "tests"))
+sys.path.insert(0, str(ROOT / "bin" / "tests"))
 os.environ.setdefault("ANTHROPIC_API_KEY", "clave-falsa")   # no se usa: el cliente es falso
 
 import fake_anthropic as fake   # noqa: E402
