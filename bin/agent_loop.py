@@ -12,7 +12,7 @@ def agent_loop(client, model, system, user, tools=None, impls=None,
     while step < max_steps:                      # <- el while
         step += 1
         emit({"type": "model_call", "step": step})
-        kwargs = dict(model=model, max_tokens=700, system=system, messages=messages)
+        kwargs = dict(model=model, max_tokens=2000, system=system, messages=messages)
         if tools:
             kwargs["tools"] = tools
         if temperature is not None:
