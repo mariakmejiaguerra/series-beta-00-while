@@ -60,9 +60,16 @@ def commit_hash():
 
 def start_run(temperature=None):
     commit = commit_hash()
-    run_id = f"{datetime.now():%Y%m%d-%H%M%S}_{commit}"
-    d = ROOT / "results" / run_id
-    d.mkdir(parents=True)
+    base = f"{datetime.now():%Y%m%d-%H%M%S}_{commit}"
+    run_id, n = base, 1
+    while True:                                   # mkdir falla si la carpeta existe: nunca pisa otra corrida
+        d = ROOT / "results" / run_id
+        try:
+            d.mkdir(parents=True)
+            break
+        except FileExistsError:
+            n += 1
+            run_id = f"{base}-{n}"
     meta = {"run_id": run_id, "commit": commit, "model": MODEL,
             "anthropic_version": version("anthropic"), "temperature": temperature,
             "max_steps": MAX_STEPS, "date": datetime.now().isoformat(timespec="seconds")}

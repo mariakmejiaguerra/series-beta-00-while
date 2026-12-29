@@ -36,17 +36,6 @@ def check(cond, msg):
         FAILURES.append(msg)
 
 
-_last_second = [0]
-
-
-def wait_new_second():
-    """start_run() nombra la carpeta de la corrida con la hora al segundo (y mkdir no admite que ya
-    exista): dos corridas en el mismo segundo chocan con FileExistsError. Esperamos al siguiente."""
-    if int(time.time()) == _last_second[0]:
-        time.sleep(1.0 - (time.time() % 1.0) + 0.01)
-    _last_second[0] = int(time.time())
-
-
 def cleanup():
     """Borra solo las corridas creadas por estas pruebas, aunque alguna falle."""
     if RESULTS.exists():
@@ -62,7 +51,6 @@ atexit.register(cleanup)
 def campaign(critic_mode="normal", temperature=None):
     fake.MODE["critic"] = critic_mode
     fake.CALLS.clear()
-    wait_new_second()
     run = mh.start_run(temperature)
     for seq in mh.load_sequences():
         mh.process_sequence(seq, run)
@@ -108,7 +96,25 @@ print("5. La temperatura llega a la llamada")
 campaign(temperature=0.0)
 check({c["temperature"] for c in fake.CALLS} == {0.0}, "--temperature 0.0 se envía en cada llamada")
 
-print("6. Limitaciones conocidas (se corrigen en el post 02; estas pruebas fijan el comportamiento actual)")
+print("6. Dos corridas en el mismo segundo no chocan")
+real_datetime = mh.datetime
+
+
+class FixedClock(real_datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return real_datetime(2026, 1, 1, 12, 0, 0)
+
+
+mh.datetime = FixedClock
+try:
+    first, second = mh.start_run(None), mh.start_run(None)
+finally:
+    mh.datetime = real_datetime
+check(first["dir"] != second["dir"] and first["dir"].is_dir() and second["dir"].is_dir(),
+      "cada corrida tiene su propia carpeta aunque el reloj marque lo mismo")
+
+print("7. Limitaciones conocidas (se corrigen en el post 02; estas pruebas fijan el comportamiento actual)")
 _, s = campaign("truncate")
 r = by_id(s, "seq_002")
 check(r["status"] == "DESCARTADO" and r["critic_stopped"] == "end_turn",
@@ -118,7 +124,7 @@ r = by_id(s, "seq_002")
 check(r["status"] == "DESCARTADO" and r["critic_stopped"] == "max_steps",
       "LIMITACIÓN: un Critic que agota max_steps cuenta como descarte")
 
-print("7. TUI")
+print("8. TUI")
 try:
     from rich.console import Console
     import tui_harness
@@ -136,7 +142,6 @@ else:
     fake.MODE["critic"] = "normal"
     sys.argv = ["tui_harness.py"]
     out = io.StringIO()
-    wait_new_second()
     with contextlib.redirect_stdout(out):
         tui_harness.main()
     check("sobrevivieron" in out.getvalue(), "tui_harness.main() corre de principio a fin")
