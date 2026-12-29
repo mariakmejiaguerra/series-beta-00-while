@@ -21,7 +21,7 @@ Cada corrida crea `results/<fecha>_<hash>/` con `meta.json`, `events.jsonl`, `no
 
 ### ¿Sin API key?
 - Cómo conseguir una: [`docs/api-key.md`](docs/api-key.md).
-- Para probar todo sin API ni costo: `python bin/tests/test_offline.py` (usa un cliente falso; comprueba que las piezas funcionan juntas, no cómo razona el modelo real).
+- Para probar todo sin API ni costo: `python bin/tests/test_offline.py` (un cliente falso hace de modelo y comprueba que las piezas funcionan juntas).
 
 ## Inspiración
 Un harness mínimo, en la línea de la arquitectura de agentes de:

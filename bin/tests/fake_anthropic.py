@@ -4,7 +4,7 @@ Es determinista y deliberadamente tonto:
 - El Explorer marca cualquier 6-mer que se repita.
 - El Critic verifica con la herramienta real (count_motif) y dice SOBREVIVE si aparece >= 3 veces.
 
-No juzga ciencia: solo comprueba que las piezas del harness (el while, las herramientas,
+Sirve para comprobar que las piezas del harness (el while, las herramientas,
 el cuaderno, los archivos de la corrida, el TUI) funcionan juntas.
 
 MODE["critic"]:

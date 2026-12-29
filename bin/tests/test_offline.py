@@ -2,8 +2,8 @@
 
 Uso:   python bin/tests/test_offline.py   (dentro del entorno: conda activate series-beta)
 
-Qué comprueba: que las piezas del harness funcionan juntas. NO comprueba cómo razona el
-modelo real; para eso hay que correr el harness con una API key (ver docs/api-key.md).
+Qué comprueba: que las piezas del harness funcionan juntas. Para ver cómo razona el modelo
+real, corre el harness con una API key (ver docs/api-key.md).
 """
 import atexit
 import contextlib
