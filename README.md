@@ -25,6 +25,11 @@ El modelo por defecto es `claude-sonnet-5-5`; cámbialo con la variable `HARNESS
 - Para probar todo sin API ni costo: `python bin/tests/test_offline.py` (un cliente falso hace de modelo y comprueba que las piezas funcionan juntas).
 - Para ver el TUI en movimiento sin API: `python bin/tests/demo_tui.py` (`--delay 2` imita la latencia del modelo real).
 
+## Qué pasó al correrlo
+![Corrida 3 del TUI](docs/figures/corrida-tres.gif)
+
+Tres corridas reales, cada una con un cambio: las respuestas se cortaban, el veredicto del Critic medía otra cosa, y al arreglarlo aparecieron dos problemas nuevos. Todo está en la [bitácora](docs/log.md).
+
 ## Inspiración
 Un harness mínimo, en la línea de la arquitectura de agentes de:
 

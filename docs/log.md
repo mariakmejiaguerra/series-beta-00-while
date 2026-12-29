@@ -1,5 +1,7 @@
 # Bitácora del experimento
 
+[← Volver al README](../README.md)
+
 Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué observamos y qué cambiamos antes de volver a correr. Los archivos de cada corrida están en `docs/runs/<run_id>/` (`results/` no se versiona).
 
 ---
@@ -63,7 +65,9 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 ## Corrida 3 · `20261228-214131_8311ad5`
 
-**Configuración:** igual que la corrida 2, con el Critic v2 (`assets/critic.txt`). Es la corrida que se grabó: `docs/figures/corrida-tres.gif`.
+**Configuración:** igual que la corrida 2, con el Critic v2 (`assets/critic.txt`). Es la corrida que se grabó:
+
+![Corrida 3 del TUI](figures/corrida-tres.gif)
 
 **Esperábamos:** `seq_002` en `SOBREVIVE`, y `seq_004` y `seq_005` en `DESCARTADO`. Con `seq_001` y `seq_003` no teníamos una expectativa clara.
 
