@@ -77,7 +77,7 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 | `seq_004` | `chance_motif` | `DESCARTADO` |
 | `seq_005` | `none` | `DESCARTADO` |
 
-Tokens: 30.353 de entrada y 18.067 de salida.
+Tokens: 30.353 de entrada y 18.067 de salida. Costo según el saldo de la Console: de 4,64 a 4,40 USD, es decir 0,24 USD. Las tres corridas costaron 0,60 USD en total.
 
 **Observaciones** (de `summary.json`, `events.jsonl` y `notebook.md`):
 
