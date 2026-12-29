@@ -10,7 +10,7 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 **Esperábamos:** que `seq_002`, la única secuencia con `truth = repeat_array`, sobreviviera a la crítica.
 
-**Pasó:** las 5 secuencias terminaron en `DESCARTADO`, `seq_002` incluida. Costo aproximado: 0,12 USD (17.816 tokens de entrada, 9.352 de salida).
+**Pasó:** las 5 secuencias terminaron en `DESCARTADO`, `seq_002` incluida. Costo según el saldo de la Console: de 5,00 a 4,88 USD, es decir 0,12 USD (17.816 tokens de entrada, 9.352 de salida).
 
 **Observaciones** (datos de `events.jsonl`):
 
@@ -36,7 +36,7 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 **Esperábamos:** que las llamadas dejaran de cortarse, y que el Critic descartara las secuencias sin patrón real y dejara solo a `seq_002`.
 
-**Pasó:** las 5 secuencias terminaron en `SOBREVIVE`. Tokens: 32.249 de entrada y 17.462 de salida.
+**Pasó:** las 5 secuencias terminaron en `SOBREVIVE`. Tokens: 32.249 de entrada y 17.462 de salida. Costo según el saldo de la Console: de 4,88 a 4,64 USD, es decir 0,24 USD, el doble de la corrida 1 porque ya no se cortan las respuestas.
 
 **Observaciones** (de `summary.json`, `events.jsonl` y `notebook.md`):
 
