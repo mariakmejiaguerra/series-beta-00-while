@@ -61,6 +61,39 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 ---
 
-## Corrida 3
+## Corrida 3 · `20261228-214131_8311ad5`
 
-*Pendiente.* Es la que se graba.
+**Configuración:** igual que la corrida 2, con el Critic v2 (`assets/critic.txt`). Es la corrida que se grabó: `docs/figures/corrida-tres.gif`.
+
+**Esperábamos:** `seq_002` en `SOBREVIVE`, y `seq_004` y `seq_005` en `DESCARTADO`. Con `seq_001` y `seq_003` no teníamos una expectativa clara.
+
+**Pasó:**
+
+| Secuencia | `truth` | Estado |
+|---|---|---|
+| `seq_001` | `none` | `SOBREVIVE` |
+| `seq_002` | `repeat_array` | `SOBREVIVE` |
+| `seq_003` | `none` | `SOBREVIVE` |
+| `seq_004` | `chance_motif` | `DESCARTADO` |
+| `seq_005` | `none` | `DESCARTADO` |
+
+Tokens: 30.353 de entrada y 18.067 de salida.
+
+**Observaciones** (de `summary.json`, `events.jsonl` y `notebook.md`):
+
+1. El cambio de prompt movió los veredictos en la dirección buscada. `seq_005`, donde el Explorer no encontró nada, pasó a `DESCARTADO`: el Critic revisó cuatro motivos con `count_motif` y no halló nada. Ese descarte es un juicio. `seq_002` se mantuvo en `SOBREVIVE`.
+2. El descarte de `seq_004` no es un juicio. 3 de las 15 llamadas llegaron al tope de 2000 tokens: el Explorer en `seq_003`, el Explorer en `seq_004` y la última llamada del Critic en `seq_004`. Esa última terminó con texto vacío, y el harness la registró como `DESCARTADO`. El resultado coincide con la etiqueta `chance_motif`, pero por el corte y no porque el Critic lo decidiera.
+3. Una llamada con 2000 tokens de salida y 0 caracteres de texto es compatible con que el modelo gaste su presupuesto en contenido que no es texto, por ejemplo razonamiento. `events.jsonl` solo guarda el texto, así que no podemos confirmarlo.
+4. Los cortes del Explorer llegan al Critic. El Explorer de `seq_003` quedó cortado, y el Critic lo notó: escribió que no pudo verificar esa afirmación y que no la tuvo en cuenta.
+5. `seq_001` y `seq_003`, etiquetadas `none`, sobrevivieron con razones verificadas. En `seq_001` el Critic corrigió al Explorer: no hay espaciador `AT`, la repetición es el 16-mer `ATCGTAGCTAGCATCG` en tándem exacto (posiciones 19-34 y 35-50). En `seq_003` el Critic confirmó un tándem `ATCG` de 12 pb y una repetición de 10 pb, y estimó para cada una una probabilidad por azar del orden de 10⁻³ o menor.
+6. Las dos repeticiones de `seq_001` y `seq_003` existen. Con las herramientas actuales, el Critic no tiene cómo distinguir entre una repetición real en esas secuencias y el array plantado en `seq_002`. La etiqueta `none` quiere decir que no tienen el array, no que no tengan repeticiones.
+
+**Conclusión:** con tres corridas, el harness llegó a un estado en el que 3 de las 5 etiquetas coinciden con `truth`, y una de esas 3 coincide por un corte. El Critic v2 hace lo pedido cuando termina de escribir. Los dos problemas que quedan (un corte que decide el veredicto sin dejar rastro, y secuencias `none` que contienen repeticiones exactas) son contenido del post 02.
+
+---
+
+## Pendientes para el post 02
+
+- Tratar `stop_reason == "max_tokens"` como error visible, no como un final normal.
+- Guardar en `events.jsonl` el `stop_reason` real y los tipos de bloque de cada respuesta, para saber en qué se gastan los tokens cuando el texto sale vacío.
+- Revisar los datos: decidir si `none` debe significar "sin repeticiones" o "sin el array plantado", y ajustar `toy_sequences.json` o las etiquetas.
