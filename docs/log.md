@@ -51,4 +51,16 @@ Cada corrida real queda registrada aquí: qué esperábamos, qué pasó, qué ob
 
 **Conclusión:** el cambio a `max_tokens=2000` resolvió el corte, y deja a la vista la siguiente causa: con este prompt, `SOBREVIVE` no separa patrones reales de descripciones fieles. De las 5 secuencias, solo `seq_002` tiene el array plantado; las otras 4 sobrevivieron sin tenerlo, así que el Critic no distingue entre ellas.
 
-**Cambio antes de la corrida 3:** pendiente de decidir.
+**Cambio antes de la corrida 3:** reescribir la pregunta que responde el veredicto en `assets/critic.txt`, y nada más (el Explorer, el modelo y `max_tokens` quedan igual). Antes, el Critic intentaba falsificar "el hallazgo" y respondía `SOBREVIVE` o `DESCARTADO`. Ahora decide si hay un patrón real que el azar no explique:
+
+- `SOBREVIVE` si el patrón es real y resiste los intentos de falsificación.
+- `DESCARTADO` si el hallazgo es ruido o coincidencia, si el Explorer no encontró nada, o si el patrón es demasiado débil para distinguirlo del azar.
+- Se añade que describir bien lo que se vio no basta para `SOBREVIVE`.
+
+**Qué mirar en la corrida 3:** si `seq_005` y `seq_004` pasan a `DESCARTADO`, si `seq_002` sigue en `SOBREVIVE`, y qué hace el Critic con `seq_001` y `seq_003`, que tienen repeticiones exactas aunque no el array plantado.
+
+---
+
+## Corrida 3
+
+*Pendiente.* Es la que se graba.
